@@ -10,21 +10,23 @@ jobs:
       - name: Descomprimir ZIP
         run: |
           unzip -q *.zip -d temp_mod
-          if [ $(ls -1 temp_mod | wc -l) -eq 1 ] && [ -d temp_mod/* ]; then
-            mv temp_mod/*/* .
-          else
-            mv temp_mod/* .
+          BUILD_DIR=$(find temp_mod -maxdepth 4 \( -name "build.gradle" -o -name "build.gradle.kts" \) -exec dirname {} \; | head -n 1)
+          if [ -z "$BUILD_DIR" ]; then
+            echo "Error: No se encontró build.gradle dentro del ZIP. Archivos encontrados:"
+            find temp_mod
+            exit 1
           fi
+          cp -r "$BUILD_DIR"/. .
 
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Configurar Gradle 8.7
+      - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.1.1'
 
       - name: Compilar
         run: gradle build
