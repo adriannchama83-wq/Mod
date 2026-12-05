@@ -9,7 +9,7 @@ jobs:
       
       - name: Preparar proyecto y entorno Forge
         run: |
-          unzip -q *.zip -d temp_mod
+          unzip -qo *.zip -d temp_mod
           BUILD_DIR=$(find temp_mod -maxdepth 4 \( -name "build.gradle" -o -name "build.gradle.kts" \) -exec dirname {} \; | head -n 1)
           if [ -n "$BUILD_DIR" ]; then
             cp -r "$BUILD_DIR"/. .
@@ -20,7 +20,7 @@ jobs:
               exit 1
             fi
             curl -sL https://minecraftforge.net -o mdk.zip
-            unzip -q mdk.zip
+            unzip -qo mdk.zip
             rm -rf src
             cp -r "$SRC_DIR" .
             sed -i 's/mod_id = .*/mod_id = gokumod/' gradle.properties
