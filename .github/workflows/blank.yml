@@ -1,0 +1,28 @@
+name: Compilar Mod
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir ZIP
+        run: |
+          unzip -q *.zip -d temp_mod
+          if [ $(ls -1 temp_mod | wc -l) -eq 1 ] && [ -d temp_mod/* ]; then
+            mv temp_mod/*/* .
+          else
+            mv temp_mod/* .
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Compilar
+        run: |
+          chmod +x gradlew || true
+          if [ -f gradlew ]; then ./gradlew build; else gradle build; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod-compilado
+          path: build/libs/*.jar
+          
