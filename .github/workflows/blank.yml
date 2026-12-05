@@ -1,4 +1,4 @@
-namename: Compilar Mod
+name: Compilar Mod
 on: [push]
 
 jobs:
